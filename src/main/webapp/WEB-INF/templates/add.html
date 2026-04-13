@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Thêm món ăn</h2>
+
+<form method="post" enctype="multipart/form-data"
+      th:action="@{/food/add}">
+
+    <p>Tên: <input type="text" name="name"/></p>
+
+    <p>Giá: <input type="number" name="price"/></p>
+
+    <p>Danh mục:
+        <select name="category">
+            <option>Khai vị</option>
+            <option>Món chính</option>
+            <option>Đồ uống</option>
+        </select>
+    </p>
+
+    <p>Ảnh: <input type="file" name="image"/></p>
+
+    <button>Thêm</button>
+
+</form>
+
+<p style="color:red" th:text="${error}"></p>
+<p style="color:green" th:text="${success}"></p>
+
+</body>
+</html>
